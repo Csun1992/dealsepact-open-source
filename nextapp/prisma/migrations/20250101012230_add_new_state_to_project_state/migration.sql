@@ -1,0 +1,2 @@
+-- AlterEnum
+ALTER TYPE "ProjectState" ADD VALUE 'QUESTION_ANSWER_CACHING';

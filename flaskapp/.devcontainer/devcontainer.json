@@ -1,0 +1,32 @@
+{
+  "name": "FlaskApp",
+  "dockerComposeFile": [
+    "../../docker-compose.yml"
+  ],
+  "service": "flaskapp",
+  "workspaceFolder": "/app/flaskapp",
+  "customizations": {
+    "vscode": {
+      "git.openRepositoryInParentFolders": true,
+      "extensions": [
+        "ms-python.python",
+        "ms-azuretools.vscode-docker",
+        "charliermarsh.ruff"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python3",
+        "editor.tabSize": 4,
+        "editor.insertSpaces": true,
+        "editor.detectIndentation": true,
+        "editor.formatOnSave": true,
+        "editor.codeActionsOnSave": {
+          "source.fixAll.ruff": "always"
+        },
+        "python.linting.enabled": true,
+        "python.linting.ruffEnabled": true,
+        "python.linting.mypyEnabled": true,
+        "python.analysis.typeCheckingMode": "strict"
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+#luckysheet_info_detail {
+  display: none;
+}
+
+.luckysheet-stat-area,
+.luckysheet-bottom-controll-row,
+#luckysheet-rightclick-menu,
+#luckysheet-rightclick-sheet-menu,
+#luckysheet-cell-loading,
+.luckysheetLoaderGif,
+#luckysheetloadingdata,
+.luckysheet-count-show {
+  display: none !important;
+}

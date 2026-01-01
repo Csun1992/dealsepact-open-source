@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: #fbfbfb;
+    --border: #e5e7eb;
+    --clickable: #009bfb;
+    --clickablehover: #32b1ff;
+    --error: #f15353;
+    --primary: #6BC9EE;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin; /* For Firefox */
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 10px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+
+  .list-indent ul,
+  .list-indent ol {
+    @apply mt-2 mb-2 pl-6;
+  }
+
+  .list-indent ul ul,
+  .list-indent ol ol,
+  .list-indent ul ol,
+  .list-indent ol ul {
+    @apply pl-6;
+  }
+
+  .list-indent ul {
+    list-style-type: disc;
+  }
+
+  .list-indent ul ul {
+    list-style-type: circle;
+  }
+
+  .list-indent ul ul ul {
+    list-style-type: square;
+  }
+
+  .list-indent ol {
+    list-style-type: decimal;
+  }
+
+  .list-indent ol ol {
+    list-style-type: lower-roman;
+  }
+
+  .list-indent ol ol ol {
+    list-style-type: lower-alpha;
+  }
+}

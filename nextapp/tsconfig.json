@@ -1,0 +1,55 @@
+{
+  "compilerOptions": {
+    /* Base Options: */
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "target": "es2022",
+    "allowJs": true,
+    "resolveJsonModule": true,
+    "moduleDetection": "force",
+    "isolatedModules": true,
+
+    /* Strictness */
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "checkJs": true,
+
+    /* Bundled projects */
+    "lib": ["dom", "dom.iterable", "ES2022"],
+    "noEmit": true,
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "preserve",
+    "plugins": [{ "name": "next" }],
+    "incremental": true,
+
+    /* Path Aliases */
+    "baseUrl": ".",
+    "paths": {
+      "~/*": ["./src/*"],
+      // Hacky override imports from 3p toast ui until we can refactor
+      "@/*": ["./src/frontend/lib/3p/toastui/editor/src/*"],
+      "@t/*": ["./src/frontend/lib/3p/toastui/editor/types/*"],
+      "@toast-ui/toastmark/*": ["./src/frontend/lib/3p/toastui/toastmark/src/*"],
+      "@toast-ui/toastmark": ["./src/frontend/lib/3p/toastui/toastmark/src/index"],
+      "tui-code-snippet/*": ["./src/frontend/lib/3p/toastui/editor/types/tui-code-snippet/*"]
+    },
+    "types": ["jest"],
+  },
+  "include": [
+    ".eslintrc.cjs",
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    "**/*.cjs",
+    "**/*.js",
+    ".next/types/**/*.ts",
+  ],
+  "exclude": [
+    "node_modules",
+    ".next",
+    "frontend/lib/3p/toastui/**/*",
+    "public/luckysheet/**/*",
+  ],
+}

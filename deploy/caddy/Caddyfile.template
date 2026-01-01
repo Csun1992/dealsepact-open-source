@@ -1,0 +1,7 @@
+{
+email admin@dealspect.com
+}
+
+${HOST_DOMAIN} {
+reverse_proxy nextapp:3000
+}

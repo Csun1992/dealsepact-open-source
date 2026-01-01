@@ -1,0 +1,18 @@
+{
+  "extends": "../../../../../../tsconfig.json",
+  "include": ["src/**/*.ts", "src/**/*.js", "types/**/*", "../../types/**/*"],
+  "exclude": ["node_modules"],
+  "compilerOptions": {
+    "composite": true, // Required for project references
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"],
+      "@t/*": ["types/*"]
+    },
+    "lib": ["esnext", "dom", "dom.iterable"],
+    "strict": false,
+    "strictNullChecks": false,
+    "strictFunctionTypes": false,
+    "noImplicitAny": false,
+  }
+}

@@ -1,0 +1,48 @@
+services:
+  nextapp:
+    build:
+      context: ./nextapp
+      dockerfile: Dockerfile
+      args:
+        BUILD_ENV: development
+    volumes:
+      - ./:/app # Sync local files with the container
+      - /app/nextapp/node_modules # Prevent conflicts with node_modules
+    ports:
+      - "3000:3000" # Expose Next.js development server
+    environment:
+      NODE_ENV: development
+    depends_on:
+      - db
+    command: [ "pm2", "start", "ecosystem.config.cjs", "--no-daemon" ]
+
+  db:
+    image: pgvector/pgvector:pg17
+    container_name: postgres-container
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: Q6BtOok1_wL1DIlq
+      POSTGRES_DB: cimple
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  flaskapp:
+    build:
+      context: ./flaskapp
+      dockerfile: Dockerfile
+    volumes:
+      - ./:/app # Sync local files with the container
+    ports:
+      - "5000:5000" # Expose Flask's default port
+    environment:
+      FLASK_APP: run.py # Specify the Flask entry point
+      FLASK_RUN_HOST: 0.0.0.0 # Make Flask listen on all interfaces
+      FLASK_RUN_PORT: 5000 # Specify the port for Flask
+      FLASK_ENV: development # Enable Flask's development mode
+      FLASK_DEBUG: 1
+    command: flask run --host=0.0.0.0 --port=5000 --reload
+
+volumes:
+  pgdata:

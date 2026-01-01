@@ -1,0 +1,28 @@
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+lint.extend-select = [
+    # "E",    # Pycodestyle errors
+    "W",    # Pycodestyle warnings
+    "F",    # Pyflakes (unused imports, undefined variables, etc.)
+    "I",    # isort (import sorting)
+    "B",    # bugbear (security/code safety issues)
+    "C",    # complexity (McCabe complexity)
+    "SIM",  # simplify (redundant code, overly complex logic)
+    "UP",   # upgrade (detects outdated Python patterns)
+    "PERF", # performance improvements
+    "RUF"   # Ruff-specific rules
+]
+lint.ignore = ["RUF001"]
+fix = true  # Autofix issues on save
+exclude = ["__pycache__", "app/ts_sync/generated"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_return_any = false
+warn_unused_ignores = true
+ignore_missing_imports = true
+allow_untyped_calls = false
+allow_untyped_globals = false
+allow_redefinition = true

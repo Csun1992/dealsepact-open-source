@@ -1,0 +1,10 @@
+venv/
+*.pyc
+__pycache__/
+.env
+personal_workspace/myenv/
+personal_workspace/.env
+app/.env
+.DS_Store
+../.DS_Store
+temp.pdf

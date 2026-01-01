@@ -1,0 +1,2 @@
+-- AlterEnum
+ALTER TYPE "TextChunkType" ADD VALUE 'PDF_PAGE_SECTION';
